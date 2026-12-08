@@ -2,9 +2,9 @@ import type { TestFixture, Page } from '@playwright/test';
 import { isEqual } from 'es-toolkit';
 import type { PublicRpcSchema } from 'viem';
 
-import { getEnvValue } from 'configs/app/utils';
+import { getEnvValue } from 'src/config/utils/envs';
 
-type Params = Array<PublicRpcSchema[number]>;
+type Params = Array<PublicRpcSchema[number] & { status?: number }>;
 
 export type MockRpcResponseFixture = (params: Params) => Promise<void>;
 
@@ -20,16 +20,14 @@ const fixture: TestFixture<MockRpcResponseFixture, { page: Page }> = async({ pag
       const method = route.request().method();
 
       if (method !== 'POST') {
-        route.continue();
-        return;
+        return route.fallback();
       }
 
       const json = route.request().postDataJSON();
       const id = json?.id;
 
       if (id === undefined) {
-        route.continue();
-        return;
+        return route.fallback();
       }
 
       const rpcMock = rpcMocks.find((mock) => {
@@ -43,16 +41,32 @@ const fixture: TestFixture<MockRpcResponseFixture, { page: Page }> = async({ pag
         return isEqual(json, payload);
       });
 
-      if (rpcMock) {
+      if (!rpcMock) {
+        return route.fallback();
+      }
+
+      if (rpcMock.status && rpcMock.status !== 200) {
         return route.fulfill({
-          status: 200,
+          status: rpcMock.status,
           json: {
             id,
             jsonrpc: '2.0',
-            result: rpcMock.ReturnType,
+            error: {
+              code: -32000,
+              message: 'Internal error',
+            },
           },
         });
       }
+
+      return route.fulfill({
+        status: 200,
+        json: {
+          id,
+          jsonrpc: '2.0',
+          result: rpcMock.ReturnType,
+        },
+      });
     });
   });
 };
