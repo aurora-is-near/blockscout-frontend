@@ -17,6 +17,7 @@ import { PROVIDERS as TX_INTERPRETATION_PROVIDERS } from 'types/client/txInterpr
 import { VALIDATORS_CHAIN_TYPE } from 'types/client/validators';
 import type { ValidatorsChainType } from 'types/client/validators';
 import type { WalletType } from 'types/client/wallets';
+import type { NearNetworkType } from 'types/networks';
 import { SUPPORTED_WALLETS } from 'types/client/wallets';
 import type { TxExternalTxsConfig } from 'types/client/externalTxsConfig';
 
@@ -48,7 +49,6 @@ const schema = yup
     NEXT_PUBLIC_APP_PORT: yup.number().positive().integer(),
     NEXT_PUBLIC_APP_ENV: yup.string(),
     NEXT_PUBLIC_APP_INSTANCE: yup.string(),
-
 
     // Features configuration
     // NOTE: As a rule of thumb, only include features that require a single ENV variable here.
@@ -89,6 +89,7 @@ const schema = yup
     NEXT_PUBLIC_DATA_AVAILABILITY_ENABLED: yup.boolean(),
     NEXT_PUBLIC_ADVANCED_FILTER_ENABLED: yup.boolean(),
     NEXT_PUBLIC_CELO_ENABLED: yup.boolean(),
+    NEXT_PUBLIC_NEAR_NETWORK: yup.string<NearNetworkType>().oneOf(['mainnet', 'testnet']),
     NEXT_PUBLIC_DEX_POOLS_ENABLED: yup.boolean()
       .when('NEXT_PUBLIC_CONTRACT_INFO_API_HOST', {
         is: (value: string) => Boolean(value),
@@ -133,6 +134,7 @@ const schema = yup
     NEXT_PUBLIC_HOT_CONTRACTS_ENABLED: yup.boolean(),
 
     // Misc
+    NEXT_PUBLIC_CUSTOM_CSS_URL: yup.string().test(urlTest),
     NEXT_PUBLIC_USE_NEXT_JS_PROXY: yup.boolean(),
     NEXT_PUBLIC_API_KEYS_ALERT_MESSAGE: yup.string(),
     NEXT_PUBLIC_API_DOCS_ALERT_MESSAGE: yup.string(),

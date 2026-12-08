@@ -105,6 +105,9 @@ export type Transaction = {
   burnt_blob_fee?: string;
   max_fee_per_blob_gas?: string;
   arbitrum?: ArbitrumTransactionData;
+  near_receipt_hash?: string;
+  near_transaction_hash?: string;
+  error?: string;
   scroll?: ScrollTransactionData;
   // EIP-7702
   authorization_list?: Array<TxAuthorization>;

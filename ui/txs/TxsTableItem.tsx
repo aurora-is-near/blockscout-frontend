@@ -51,6 +51,14 @@ const TxsTableItem = ({
 }: Props) => {
   const dataTo = tx.to ? tx.to : tx.created_contract;
 
+  const getTxStatus = () => {
+    if (!tx.block_number && tx.error) {
+      return 'error';
+    } else {
+      return tx.status;
+    }
+  };
+
   const protocolTag = tx.to?.hash !== currentAddress && tx.to?.metadata?.tags?.find(tag => tag.tagType === 'protocol');
 
   return (
@@ -92,7 +100,7 @@ const TxsTableItem = ({
           ) :
             <TxType types={ tx.transaction_types } isLoading={ isLoading }/>
           }
-          { tx.status !== 'ok' && <TxStatus status={ tx.status } errorText={ tx.status === 'error' ? tx.result : undefined } isLoading={ isLoading }/> }
+          <TxStatus status={ getTxStatus() } errorText={ tx.status === 'error' ? tx.result : undefined } isLoading={ isLoading }/>
           <TxWatchListTags tx={ tx } isLoading={ isLoading }/>
         </VStack>
       </TableCell>

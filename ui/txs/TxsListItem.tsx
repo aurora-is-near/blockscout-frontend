@@ -37,6 +37,14 @@ type Props = {
   translationData?: NovesDescribeTxsResponse;
 };
 
+const getTxStatus = (tx: Transaction) => {
+  if (!tx.block_number && tx.error) {
+    return 'error';
+  } else {
+    return tx.status;
+  }
+};
+
 const TxsListItem = ({
   tx,
   isLoading,
@@ -65,7 +73,7 @@ const TxsListItem = ({
           ) :
             <TxType types={ tx.transaction_types } isLoading={ isLoading }/>
           }
-          { tx.status !== 'ok' && <TxStatus status={ tx.status } errorText={ tx.status === 'error' ? tx.result : undefined } isLoading={ isLoading }/> }
+          <TxStatus status={ getTxStatus(tx) } errorText={ tx.status === 'error' ? tx.result : undefined } isLoading={ isLoading }/>
           <TxWatchListTags tx={ tx } isLoading={ isLoading }/>
           { protocolTag && <EntityTag data={ protocolTag } isLoading={ isLoading } noColors/> }
         </HStack>

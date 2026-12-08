@@ -52,6 +52,7 @@ const chain = Object.freeze({
   additionalTokenTypes: parseEnvJson<Array<AdditionalTokenType>>(getEnvValue('NEXT_PUBLIC_NETWORK_ADDITIONAL_TOKEN_TYPES')) || [],
   rpcUrls,
   isTestnet: getEnvValue('NEXT_PUBLIC_IS_TESTNET') === 'true',
+  nearNetwork: getEnvValue('NEXT_PUBLIC_NEAR_NETWORK'),
   verificationType,
 });
 

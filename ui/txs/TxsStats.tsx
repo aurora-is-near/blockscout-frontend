@@ -126,7 +126,7 @@ const TxsStats = (props: Props) => {
         <StatsWidget
           label={ txsStatsQuery.data?.pending_transactions_30m?.title ?
             getStatsLabelFromTitle(txsStatsQuery.data?.pending_transactions_30m?.title) :
-            'Pending transactions' }
+            'Rejected transactions' }
           value={ Number(pendingTxns).toLocaleString() }
           period={ isStatsFeatureEnabled ? '30min' : '1h' }
           isLoading={ isLoading }

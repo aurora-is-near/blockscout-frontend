@@ -8,6 +8,7 @@ function generateCspPolicy(isPrivateMode = false) {
     isPrivateMode ? {} : descriptors.ad(),
     isPrivateMode ? {} : descriptors.blockchainInteraction(),
     descriptors.cloudFlare(),
+    descriptors.customCss(),
     descriptors.flashblocks(),
     isPrivateMode ? {} : descriptors.googleAnalytics(),
     descriptors.googleFonts(),

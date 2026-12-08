@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Aurora",
+    "url": "https://explorer.aurora.dev/",
+    "group": "Mainnets"
+  },
+  {
+    "title": "Aurora (old explorer)",
+    "url": "https://old.explorer.aurora.dev/",
+    "group": "Mainnets"
+  },
+  {
+    "title": "Powergold",
+    "url": "https://explorer.powergold.aurora.dev/",
+    "group": "Mainnets"
+  },
+  {
+    "title": "Aurora testnet",
+    "url": "https://explorer.testnet.aurora.dev/",
+    "group": "Testnets"
+  }
+]

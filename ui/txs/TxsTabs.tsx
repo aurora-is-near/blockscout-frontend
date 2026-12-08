@@ -110,7 +110,7 @@ const TxsTabs = ({ parentTab, tabsHeight, ...rest }: Props) => {
         /> },
     {
       id: getTabId('pending', parentTab),
-      title: 'Pending',
+      title: 'Rejected',
       component: (
         <TxsWithFrontendSorting
           query={ txsPendingQuery }

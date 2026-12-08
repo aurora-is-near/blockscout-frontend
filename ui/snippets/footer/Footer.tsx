@@ -39,9 +39,9 @@ const Footer = () => {
   const BLOCKSCOUT_LINKS = [
     {
       icon: 'social/git' as const,
-      iconSize: '20px',
-      text: 'Contribute',
-      url: 'https://github.com/blockscout/blockscout',
+      iconSize: '18px',
+      text: 'Github',
+      url: 'https://github.com/aurora-is-near',
     },
     {
       icon: 'brands/pro_api' as const,
@@ -63,15 +63,21 @@ const Footer = () => {
     },
     {
       icon: 'social/twitter' as const,
-      iconSize: '24px',
-      text: 'X',
-      url: 'https://x.com/blockscout',
+      iconSize: '18px',
+      text: 'X (ex-Twitter)',
+      url: 'https://x.com/auroraisnear',
     },
     {
       icon: 'social/discord' as const,
       iconSize: '24px',
       text: 'Discord',
-      url: 'https://discord.gg/blockscout',
+      url: 'https://discord.gg/dEFJBz8HQV',
+    },
+    {
+      icon: 'social/telegram_filled' as const,
+      iconSize: '20px',
+      text: 'Telegram',
+      url: 'https://t.me/auroraisnear',
     },
     {
       icon: 'brands/blockscout' as const,

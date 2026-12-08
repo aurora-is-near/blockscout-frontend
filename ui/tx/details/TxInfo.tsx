@@ -59,6 +59,7 @@ import TxDetailsGasPrice from 'ui/tx/details/TxDetailsGasPrice';
 import TxDetailsOther from 'ui/tx/details/TxDetailsOther';
 import TxDetailsTokenTransfers from 'ui/tx/details/TxDetailsTokenTransfers';
 import TxDetailsWithdrawalStatusOptimistic from 'ui/tx/details/TxDetailsWithdrawalStatusOptimistic';
+import TxNearExplorer from 'ui/tx/details/TxNearExplorer';
 import TxRevertReason from 'ui/tx/details/TxRevertReason';
 import TxAllowedPeekers from 'ui/tx/TxAllowedPeekers';
 import TxExternalTxs from 'ui/tx/TxExternalTxs';
@@ -141,6 +142,14 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
     </Tooltip>
   ) : null;
 
+  const getTxStatus = () => {
+    if (!data.block_number && data.error) {
+      return 'error';
+    } else {
+      return data.status;
+    }
+  };
+
   const hasInterop = rollupFeature.isEnabled && rollupFeature.interopEnabled && data.op_interop_messages && data.op_interop_messages.length > 0;
 
   return (
@@ -176,7 +185,7 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
       </DetailedInfo.ItemLabel>
       <DetailedInfo.ItemValue multiRow={ config.features.externalTxs.isEnabled && externalTxsQuery.data && externalTxsQuery.data.length > 0 }>
         <Flex flexWrap="nowrap" alignItems="center" overflow="hidden">
-          { data.status === null && <Spinner mr={ 2 } size="sm" flexShrink={ 0 }/> }
+          { (data.status === null && !data.error) && <Spinner mr={ 2 } size="sm" flexShrink={ 0 }/> }
           <Skeleton loading={ isLoading } overflow="hidden">
             <HashStringShortenDynamic hash={ data.hash }/>
           </Skeleton>
@@ -208,7 +217,7 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
         }
       </DetailedInfo.ItemLabel>
       <DetailedInfo.ItemValue>
-        <TxStatus status={ data.status } errorText={ data.status === 'error' ? data.result : undefined } isLoading={ isLoading }/>
+        <TxStatus status={ getTxStatus() } errorText={ data.status === 'error' ? data.result : undefined } isLoading={ isLoading }/>
         { data.method && (
           <Badge colorPalette={ data.method === 'Multicall' ? 'teal' : 'gray' } loading={ isLoading } truncated ml={ 3 }>
             { data.method }
@@ -293,6 +302,19 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
           </DetailedInfo.ItemLabel>
           <DetailedInfo.ItemValue flexWrap="wrap" mt={{ base: '5px', lg: '4px' }}>
             <TxRevertReason { ...data.revert_reason }/>
+          </DetailedInfo.ItemValue>
+        </>
+      ) }
+
+      { !data.block_number && data.error && (
+        <>
+          <DetailedInfo.ItemLabel
+            hint="The revert reason of the transaction"
+          >
+            Revert reason
+          </DetailedInfo.ItemLabel>
+          <DetailedInfo.ItemValue>
+            <TxRevertReason raw={ data.error }/>
           </DetailedInfo.ItemValue>
         </>
       ) }
@@ -747,8 +769,8 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
         <>
           <DetailedInfo.ItemLabel
             hint={ `
-            Base Fee refers to the network Base Fee at the time of the block, 
-            while Max Fee & Max Priority Fee refer to the max amount a user is willing to pay 
+            Base Fee refers to the network Base Fee at the time of the block,
+            while Max Fee & Max Priority Fee refer to the max amount a user is willing to pay
             for their tx & to give to the ${ getNetworkValidatorTitle() } respectively
           ` }
             isLoading={ isLoading }
@@ -788,6 +810,32 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
                 startElement="Max priority: "
               />
             ) }
+          </DetailedInfo.ItemValue>
+        </>
+      ) }
+
+      { data.near_receipt_hash && (
+        <>
+          <DetailedInfo.ItemLabel
+            hint="Near receipt hash"
+          >
+            Near receipt hash
+          </DetailedInfo.ItemLabel>
+          <DetailedInfo.ItemValue>
+            <TxNearExplorer hash={ data.near_receipt_hash }/>
+          </DetailedInfo.ItemValue>
+        </>
+      ) }
+
+      { data.near_transaction_hash && (
+        <>
+          <DetailedInfo.ItemLabel
+            hint="Near transaction hash"
+          >
+            Near transaction hash
+          </DetailedInfo.ItemLabel>
+          <DetailedInfo.ItemValue>
+            <TxNearExplorer hash={ data.near_transaction_hash } isLink/>
           </DetailedInfo.ItemValue>
         </>
       ) }
